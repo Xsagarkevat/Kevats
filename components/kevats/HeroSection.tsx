@@ -148,7 +148,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 md:pt-32"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-28 md:pt-32"
     >
       {/* Background layers */}
       <div className="absolute inset-0 bg-[#050505]" />
