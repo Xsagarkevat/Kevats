@@ -63,7 +63,7 @@ export default function ContactSection() {
   ]
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 pb-32 sm:pb-32 overflow-hidden">
+    <section id="contact" className="relative pt-24 md:pt-28 pb-32 sm:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[#080808]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,26,26,0.08)_0%,transparent_60%)]" />
 

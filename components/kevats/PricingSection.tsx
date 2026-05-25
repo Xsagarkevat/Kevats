@@ -75,7 +75,7 @@ export default function PricingSection() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="pricing" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="pricing" className="relative pt-24 md:pt-28 pb-24 sm:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[#050505]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(255,26,26,0.06)_0%,transparent_70%)]" />
 

@@ -25,8 +25,17 @@ export default function Navbar() {
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    // Delay scroll slightly so mobile menu exit animation doesn't fight the scroll
+    setTimeout(() => {
+      const el = document.querySelector(href) as HTMLElement | null
+      if (!el) return
+      // Offset values matching scroll-margin-top in globals.css
+      const isMobile = window.innerWidth < 768
+      const isTablet = window.innerWidth < 1024
+      const offset = isMobile ? 120 : isTablet ? 100 : 80
+      const top = el.getBoundingClientRect().top + window.scrollY - offset
+      window.scrollTo({ top, behavior: 'smooth' })
+    }, 50)
   }
 
   return (

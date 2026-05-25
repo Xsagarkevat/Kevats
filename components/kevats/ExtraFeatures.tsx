@@ -162,7 +162,7 @@ export function FloatingButtons() {
         transition={{ delay: 2, type: 'spring' }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        className="fixed bottom-24 md:bottom-8 right-4 md:right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center bg-[#25D366] shadow-lg shadow-[#25D366]/30"
+        className="fixed bottom-[88px] md:bottom-8 right-4 md:right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center bg-[#25D366] shadow-lg shadow-[#25D366]/30"
         style={{ boxShadow: '0 0 20px rgba(37,211,102,0.3), 0 4px 20px rgba(0,0,0,0.4)' }}
       >
         {/* Pulse ring */}
@@ -181,7 +181,7 @@ export function FloatingButtons() {
             aria-label="Back to top"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            className="fixed bottom-40 md:bottom-28 right-4 md:right-6 z-50 w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-200"
+            className="fixed bottom-[162px] md:bottom-28 right-4 md:right-6 z-50 w-12 h-12 rounded-full glass border border-white/10 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-200"
           >
             <ArrowUp className="w-4 h-4" />
           </motion.button>
@@ -212,8 +212,9 @@ export function StickyCtaBar() {
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.4 }}
           className="fixed bottom-0 left-0 right-0 z-40 md:hidden"
+          style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
         >
-          <div className="bg-background/95 backdrop-blur-xl border-t border-white/5 px-4 py-3 flex items-center gap-3">
+          <div className="bg-black/80 backdrop-blur-xl border-t border-white/5 px-4 py-3 flex items-center gap-3">
             <div className="flex-1">
               <p className="text-xs font-bold text-white">Ready to scale?</p>
               <p className="text-xs text-muted-foreground">Talk to KEVATS today</p>

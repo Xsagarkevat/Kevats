@@ -83,7 +83,7 @@ export default function PortfolioSection() {
       : projects.filter((p) => p.category === activeCategory)
 
   return (
-    <section id="portfolio" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="portfolio" className="relative pt-24 md:pt-28 pb-24 sm:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[#050505]" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/4 rounded-full blur-[100px] pointer-events-none" />
 

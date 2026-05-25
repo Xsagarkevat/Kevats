@@ -78,7 +78,7 @@ export default function ServicesGrid() {
   })
 
   return (
-    <section id="services" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="services" className="relative pt-24 md:pt-28 pb-24 sm:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[#080808]" />
       <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-primary/4 rounded-full blur-[100px] pointer-events-none -translate-y-1/2" />
 

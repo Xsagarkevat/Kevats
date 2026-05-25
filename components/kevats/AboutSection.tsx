@@ -30,7 +30,7 @@ export default function AboutSection() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="about" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="about" className="relative pt-24 md:pt-28 pb-24 sm:pb-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-[#050505]" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />

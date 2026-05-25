@@ -54,7 +54,7 @@ export default function ProcessSection() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="process" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="process" className="relative pt-24 md:pt-28 pb-24 sm:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[#050505]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(255,26,26,0.07)_0%,transparent_60%)]" />
 
@@ -79,29 +79,25 @@ export default function ProcessSection() {
           </p>
         </motion.div>
 
-        {/* Steps — desktop: horizontal zigzag, mobile: vertical */}
-        <div className="relative">
-          {/* Vertical connector line (mobile) */}
-          <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent md:hidden" />
+        {/* Steps grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.step}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className="relative"
+            >
+              {/* Connector line between steps (xl desktop only) */}
+              {i < steps.length - 1 && (
+                <div className="hidden xl:block absolute top-8 left-full w-full h-px bg-gradient-to-r from-primary/30 to-transparent z-0" />
+              )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-            {steps.map((step, i) => (
               <motion.div
-                key={step.step}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
-                className="relative"
+                whileHover={{ y: -4 }}
+                className="glass rounded-xl p-5 text-center md:text-left group hover:border-primary/30 transition-all duration-300 relative z-10 h-full border-l-2 border-l-primary/20 sm:border-l-0"
               >
-                {/* Connector line between steps (desktop) */}
-                {i < steps.length - 1 && (
-                  <div className="hidden xl:block absolute top-8 left-full w-full h-px bg-gradient-to-r from-primary/30 to-transparent z-0" />
-                )}
-
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  className="glass rounded-xl p-5 text-center md:text-left group hover:border-primary/30 transition-all duration-300 relative z-10 h-full"
-                >
                   {/* Step number */}
                   <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
                     <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/25 transition-colors duration-300">
@@ -113,10 +109,9 @@ export default function ProcessSection() {
                     {step.title}
                   </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">{step.desc}</p>
-                </motion.div>
-              </motion.div>
-            ))}
-          </div>
+            </motion.div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
