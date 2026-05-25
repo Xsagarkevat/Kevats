@@ -63,7 +63,7 @@ export default function ContactSection() {
   ]
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="contact" className="relative py-24 sm:py-32 pb-32 sm:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[#080808]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,26,26,0.08)_0%,transparent_60%)]" />
 
@@ -151,10 +151,10 @@ export default function ContactSection() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.3, duration: 0.7 }}
           >
-            <form onSubmit={handleSubmit} className="glass rounded-xl p-8 space-y-5">
+            <form onSubmit={handleSubmit} className="glass rounded-xl p-5 sm:p-8 space-y-5">
               <h3 className="text-xl font-bold text-white mb-2">Send a Message</h3>
 
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs text-muted-foreground mb-1.5 block">Your Name</label>
                   <input

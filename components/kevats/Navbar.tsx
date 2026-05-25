@@ -37,17 +37,18 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'glass border-b border-white/5 shadow-lg shadow-black/50'
+            ? 'bg-black/20 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/50'
             : 'bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          {/* Desktop row: logo | links | cta */}
+          <div className="hidden md:flex items-center justify-between h-20">
             {/* Logo */}
             <motion.a
               href="#hero"
               onClick={(e) => { e.preventDefault(); handleNavClick('#hero') }}
-              className="flex items-center gap-2 group"
+              className="flex items-center gap-2 group flex-shrink-0"
               whileHover={{ scale: 1.02 }}
             >
               <div className="relative">
@@ -61,8 +62,8 @@ export default function Navbar() {
               </span>
             </motion.a>
 
-            {/* Desktop links */}
-            <div className="hidden md:flex items-center gap-8">
+            {/* Center links (desktop only) */}
+            <div className="hidden lg:flex items-center gap-8">
               {navLinks.map((link) => (
                 <motion.a
                   key={link.href}
@@ -77,28 +78,62 @@ export default function Navbar() {
               ))}
             </div>
 
+            {/* Tablet: badge center */}
+            <div className="lg:hidden flex items-center gap-2 glass-red px-3 py-1.5 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-xs font-mono text-primary tracking-widest uppercase">AI-Powered Agency</span>
+            </div>
+
             {/* CTA */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <motion.a
                 href="https://wa.me/917021590336"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-5 py-2 text-sm font-semibold bg-primary text-white rounded-sm hover:bg-primary/90 transition-all duration-200 glow-red-sm"
+                className="px-5 py-2 text-sm font-semibold bg-primary text-white rounded-sm hover:bg-primary/90 transition-all duration-200 glow-red-sm whitespace-nowrap"
               >
                 Get Started
               </motion.a>
             </div>
+          </div>
 
-            {/* Mobile burger */}
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden p-2 text-foreground"
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+          {/* Mobile rows */}
+          <div className="md:hidden flex flex-col">
+            {/* Row 1: logo + burger */}
+            <div className="flex items-center justify-between h-16">
+              <motion.a
+                href="#hero"
+                onClick={(e) => { e.preventDefault(); handleNavClick('#hero') }}
+                className="flex items-center gap-2 group"
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="relative">
+                  <div className="w-7 h-7 bg-primary rounded-sm flex items-center justify-center">
+                    <Zap className="w-3.5 h-3.5 text-white fill-white" />
+                  </div>
+                  <div className="absolute inset-0 bg-primary/40 rounded-sm blur-md" />
+                </div>
+                <span className="text-lg font-bold tracking-widest text-foreground font-sans">
+                  KEVATS
+                </span>
+              </motion.a>
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="p-2 text-foreground"
+                aria-label="Toggle menu"
+              >
+                {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+            {/* Row 2: badge */}
+            <div className="flex justify-center pb-2">
+              <div className="inline-flex items-center gap-2 glass-red px-3 py-1.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                <span className="text-xs font-mono text-primary tracking-widest uppercase">AI-Powered Agency</span>
+              </div>
+            </div>
           </div>
         </div>
       </motion.nav>

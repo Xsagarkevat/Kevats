@@ -84,7 +84,7 @@ export default function ProcessSection() {
           {/* Vertical connector line (mobile) */}
           <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent md:hidden" />
 
-          <div className="grid md:grid-cols-7 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
             {steps.map((step, i) => (
               <motion.div
                 key={step.step}
@@ -95,7 +95,7 @@ export default function ProcessSection() {
               >
                 {/* Connector line between steps (desktop) */}
                 {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-full w-full h-px bg-gradient-to-r from-primary/30 to-transparent z-0" />
+                  <div className="hidden xl:block absolute top-8 left-full w-full h-px bg-gradient-to-r from-primary/30 to-transparent z-0" />
                 )}
 
                 <motion.div

@@ -94,13 +94,12 @@ function ParticleCanvas() {
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 }
 
-const floatingCards = [
+// Only side chips — Branding and Technology moved to below-stats area, rendered separately
+const sideFloatingCards = [
   { icon: Bot, label: 'AI', delay: 0, x: '-12%', y: '20%' },
   { icon: Zap, label: 'Automation', delay: 0.1, x: '88%', y: '15%' },
   { icon: TrendingUp, label: 'Growth', delay: 0.2, x: '-8%', y: '65%' },
   { icon: Globe, label: 'Media', delay: 0.3, x: '90%', y: '60%' },
-  { icon: Palette, label: 'Branding', delay: 0.4, x: '35%', y: '85%' },
-  { icon: Cpu, label: 'Technology', delay: 0.5, x: '60%', y: '88%' },
 ]
 
 const stats = [
@@ -149,7 +148,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 md:pt-32"
     >
       {/* Background layers */}
       <div className="absolute inset-0 bg-[#050505]" />
@@ -171,8 +170,8 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Floating cards */}
-      {floatingCards.map((card, i) => (
+      {/* Side floating chips — hidden on mobile/tablet, only shown on lg+ */}
+      {sideFloatingCards.map((card, i) => (
         <motion.div
           key={card.label}
           initial={{ opacity: 0, scale: 0.7 }}
@@ -195,20 +194,7 @@ export default function HeroSection() {
       ))}
 
       {/* Main content */}
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="inline-flex items-center gap-2 glass-red px-4 py-2 rounded-full mb-8"
-        >
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs font-mono text-primary tracking-[0.2em] uppercase">
-            AI-Powered Agency
-          </span>
-        </motion.div>
-
+      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
         {/* Brand name */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
@@ -216,7 +202,7 @@ export default function HeroSection() {
           transition={{ delay: 0.3, duration: 0.7, ease: 'easeOut' }}
           className="mb-6"
         >
-          <h1 className="text-7xl sm:text-8xl md:text-9xl font-black tracking-[0.1em] text-white leading-none">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-[0.1em] text-white leading-none">
             KEVATS
           </h1>
           <div className="h-1 w-24 bg-primary mx-auto mt-2 glow-red-sm rounded-full" />
@@ -254,7 +240,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 w-full max-w-md sm:max-w-none mx-auto px-4 sm:px-0"
         >
           <motion.a
             href="https://wa.me/917021590336"
@@ -304,6 +290,23 @@ export default function HeroSection() {
               <div className="text-xs text-muted-foreground tracking-wider uppercase">{stat.label}</div>
             </motion.div>
           ))}
+        </motion.div>
+
+        {/* Branding + Technology chips — below stats, desktop only, no overlap */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4, duration: 0.5 }}
+          className="hidden lg:flex items-center justify-between max-w-3xl mx-auto mt-8 px-2"
+        >
+          <div className="glass-red rounded-xl px-4 py-3 flex items-center gap-2 cursor-default select-none">
+            <Palette className="w-4 h-4 text-primary" />
+            <span className="text-xs font-semibold text-white/90 font-mono tracking-wider">Branding</span>
+          </div>
+          <div className="glass-red rounded-xl px-4 py-3 flex items-center gap-2 cursor-default select-none">
+            <Cpu className="w-4 h-4 text-primary" />
+            <span className="text-xs font-semibold text-white/90 font-mono tracking-wider">Technology</span>
+          </div>
         </motion.div>
       </div>
 

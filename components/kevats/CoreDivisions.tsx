@@ -133,7 +133,7 @@ export default function CoreDivisions() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
-                className={i === 4 ? 'lg:col-span-1 lg:col-start-2' : ''}
+                className={i === 4 ? 'md:col-span-2 lg:col-span-1 lg:col-start-2' : ''}
               >
                 <motion.div
                   whileHover={{ y: -4 }}

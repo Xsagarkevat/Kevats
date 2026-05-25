@@ -94,7 +94,7 @@ export default function WhyKevats() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.7, duration: 0.7 }}
-          className="mt-16 glass-red rounded-2xl p-10 text-center"
+          className="mt-16 glass-red rounded-2xl p-6 sm:p-10 text-center"
         >
           <h3 className="text-2xl sm:text-3xl font-black text-white mb-3">
             Ready to Transform Your Business?
@@ -109,7 +109,7 @@ export default function WhyKevats() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
-              className="px-8 py-3 bg-primary text-white font-bold rounded-sm glow-red-sm hover:bg-primary/90 transition-all"
+              className="w-full sm:w-auto px-8 py-3 bg-primary text-white font-bold rounded-sm glow-red-sm hover:bg-primary/90 transition-all text-center"
             >
               Start Today
             </motion.a>
@@ -117,7 +117,7 @@ export default function WhyKevats() {
               href="mailto:xkevats@gmail.com"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
-              className="px-8 py-3 glass border border-white/10 hover:border-primary/30 text-white font-semibold rounded-sm transition-all"
+              className="w-full sm:w-auto px-8 py-3 glass border border-white/10 hover:border-primary/30 text-white font-semibold rounded-sm transition-all text-center"
             >
               Send an Email
             </motion.a>
